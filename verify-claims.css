@@ -1,0 +1,148 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #e8f0fe 0%, #f0f5fb 100%);
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #ffffff 0%, #f0f6fd 100%);
+    position: fixed;
+    height: 100vh;
+    border-right: 1px solid #d4e0ec;
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid #d4e0ec;
+}
+
+.sidebar-header i {
+    font-size: 2rem;
+    color: #1e4d7c;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    color: #4a627a;
+    text-decoration: none;
+}
+
+.sidebar-nav a:hover, .sidebar-nav a.active {
+    background: #e3f0fc;
+    color: #1e4d7c;
+    border-left: 3px solid #1e4d7c;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 1.5rem;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #d4e0ec;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 8px 20px;
+    border-radius: 40px;
+    text-decoration: none;
+    color: #1e4d7c;
+    border: 1px solid #dce5f0;
+}
+
+.verify-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.ticket-list-card, .verify-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 1px solid #dce5f0;
+}
+
+.ticket-list-card h3, .verify-card h3 {
+    color: #1e4d7c;
+    margin-bottom: 1rem;
+}
+
+.ticket-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ticket-item {
+    padding: 12px;
+    background: #f8fbfe;
+    border: 1px solid #dce5f0;
+    border-radius: 12px;
+}
+
+.status-pending {
+    color: #c2410c;
+    font-weight: 600;
+}
+
+.status-verified {
+    color: #0b5e42;
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #1e4d7c;
+    margin-bottom: 6px;
+}
+
+.form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dce5f0;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-verify {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(105deg, #1e4d7c, #2d6a9f);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 1rem;
+}

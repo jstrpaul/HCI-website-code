@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Items · Lost & Found</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="search-items.css">
+</head>
+<body>
+    <div class="container">
+        <div class="search-card">
+            <div class="header">
+                <a href="client-dashboard.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                <h1><i class="fas fa-search"></i> Search Items</h1>
+                <p>Enter search criteria to find lost or found items</p>
+            </div>
+
+            <div class="search-section">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Enter Ticket ID or Item Name...">
+                    <button onclick="searchItems()"><i class="fas fa-search"></i> Search</button>
+                </div>
+
+                <div class="filter-section">
+                    <label><i class="fas fa-filter"></i> Filter by Category:</label>
+                    <div class="category-buttons">
+                        <button class="cat-btn" onclick="filterByCategory('all')">All</button>
+                        <button class="cat-btn" onclick="filterByCategory('Lost')">Lost Items</button>
+                        <button class="cat-btn" onclick="filterByCategory('Found')">Found Items</button>
+                        <button class="cat-btn" onclick="filterByCategory('Electronics')">Electronics</button>
+                        <button class="cat-btn" onclick="filterByCategory('Documents')">Documents</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="searchResults" class="results-container">
+                <div class="no-results">
+                    <i class="fas fa-search"></i>
+                    <p>Enter a ticket ID or item name to search</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check login status
+        const userRole = localStorage.getItem('userRole');
+        if (!userRole || userRole !== 'client') {
+            alert('Please login as Client/Student first');
+            window.location.href = 'login.html';
+        }
+
+        // Sample data - in real system this would come from server
+        let items = [
+            { id: 'T001', name: 'Student ID Card', type: 'Lost', category: 'Documents', location: 'Library', date: '2026-04-05', status: 'Pending' },
+            { id: 'T002', name: 'MacBook Pro', type: 'Found', category: 'Electronics', location: 'Room 301', date: '2026-04-04', status: 'Verified' },
+            { id: 'T003', name: 'Black Wallet', type: 'Lost', category: 'Personal', location: 'Gymnasium', date: '2026-04-03', status: 'Pending' },
+            { id: 'T004', name: 'USB Drive', type: 'Found', category: 'Electronics', location: 'Computer Lab', date: '2026-04-02', status: 'Resolved' }
+        ];
+
+        let currentFilter = 'all';
+
+        function searchItems() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const results = items.filter(item => 
+                item.id.toLowerCase().includes(searchTerm) || 
+                item.name.toLowerCase().includes(searchTerm)
+            );
+            displayResults(results);
+        }
+
+        function filterByCategory(category) {
+            currentFilter = category;
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = items;
+            
+            if (searchTerm) {
+                filtered = items.filter(item => 
+                    item.id.toLowerCase().includes(searchTerm) || 
+                    item.name.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            if (category !== 'all') {
+                filtered = filtered.filter(item => 
+                    item.type === category || item.category === category
+                );
+            }
+            
+            displayResults(filtered);
+        }
+
+        function displayResults(results) {
+            const container = document.getElementById('searchResults');
+            
+            if (results.length === 0) {
+                container.innerHTML = '<div class="no-results"><i class="fas fa-inbox"></i><p>No items found matching your search</p></div>';
+                return;
+            }
+            
+            container.innerHTML = results.map(item => `
+                <div class="result-card">
+                    <div class="result-header">
+                        <h3><i class="fas fa-box"></i> ${item.name}</h3>
+                        <span class="status-badge status-${item.status.toLowerCase()}">${item.status}</span>
+                    </div>
+                    <div class="result-details">
+                        <p><strong>Ticket ID:</strong> ${item.id}</p>
+                        <p><strong>Type:</strong> <span class="type-${item.type.toLowerCase()}">${item.type}</span></p>
+                        <p><strong>Location:</strong> ${item.location}</p>
+                        <p><strong>Date:</strong> ${item.date}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Allow Enter key to search
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchItems();
+            }
+        });
+    </script>
+</body>
+</html>

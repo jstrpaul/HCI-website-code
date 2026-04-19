@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Tickets · Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="view-tickets.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-magnifying-glass-location"></i>
+                <h3>PHINMA COC<br><span>Lost & Found</span></h3>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="view-tickets.html" class="active"><i class="fas fa-ticket-alt"></i> View Submitted Tickets</a>
+                <a href="verify-claims.html"><i class="fas fa-clipboard-check"></i> Verify Claim Request</a>
+                <a href="manage-records.html"><i class="fas fa-database"></i> Manage Records</a>
+                <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Log Out</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="top-bar">
+                <a href="admin-dashboard.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                <h1><i class="fas fa-ticket-alt"></i> Submitted Tickets</h1>
+            </div>
+
+            <div class="tickets-table">
+                <table>
+                    <thead>
+                        <tr><th>Ticket ID</th><th>Item Name</th><th>Type</th><th>Location</th><th>Date</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>T001</td><td>Student ID (02-2526-020832)</td><td><span class="type-badge lost">Lost</span></td><td>MS Building, 3rd Floor - Library</td><td>2026-04-05</td><td><span class="status-badge status-pending">PENDING</span></td></tr>
+                        <tr><td>T002</td><td>iPhone 17 Pro Max</td><td><span class="type-badge found">Found</span></td><td>PH, 3rd Floor - Room 304</td><td>2026-04-04</td><td><span class="status-badge status-verified">VERIFIED</span></td></tr>
+                        <tr><td>T003</td><td>Black Wallet</td><td><span class="type-badge lost">Lost</span></td><td>MS Building, Ground Floor</td><td>2026-04-03</td><td><span class="status-badge status-pending">PENDING</span></td></tr>
+                        <tr><td>T004</td><td>USB Drive</td><td><span class="type-badge found">Found</span></td><td>MS Building, Ground Floor - Lab 1</td><td>2026-04-02</td><td><span class="status-badge status-resolved">RESOLVED</span></td></tr>
+                        <tr><td>T005</td><td>Scientific Calculator</td><td><span class="type-badge lost">Lost</span></td><td>PH Building, 2nd Floor, Room 206</td><td>2026-04-01</td><td><span class="status-badge status-pending">PENDING</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ONLY check login status and logout with confirm
+        const userRole = localStorage.getItem('userRole');
+        if (!userRole || userRole !== 'admin') {
+            alert('Please login as Admin first');
+            window.location.href = 'login.html';
+        }
+        
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('loggedInUser');
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard · Lost & Found</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="client-dashboard.css">
+</head>
+<body>
+    <div class="client-dashboard">
+        <div class="client-header">
+            <h1><i class="fas fa-magnifying-glass-location"></i> PHINMA COC Lost & Found</h1>
+            <a href="#" id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Log Out</a>
+        </div>
+
+        <div class="welcome-banner">
+            <h2>Welcome, <span id="userName">Student</span>!</h2>
+            <p>Report lost items, request claims, and track your status.</p>
+        </div>
+
+        <div class="client-cards">
+            <a href="create-ticket.html" class="client-card">
+                <i class="fas fa-plus-circle"></i>
+                <h3>Create a Ticket</h3>
+                <p>Fill out lost and found form</p>
+            </a>
+            <a href="request-claim.html" class="client-card">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>Request to Claim Item</h3>
+                <p>Enter ticket ID and provide proof</p>
+            </a>
+            <a href="search-items.html" class="client-card">
+                <i class="fas fa-search"></i>
+                <h3>Search Items</h3>
+                <p>Find lost or found items by category</p>
+            </a>
+            <a href="view-claim-status.html" class="client-card">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>View Claim Status</h3>
+                <p>Check pending/approved/denied claims</p>
+            </a>
+        </div>
+
+        <div class="recent-announcements">
+            <h3><i class="fas fa-bullhorn"></i> Recent Announcements</h3>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Lost items can be claimed at the Security Office (Monday-Friday, 8AM-5PM)</li>
+                <li><i class="fas fa-clock"></i> Unclaimed items after 30 days will be donated to charity</li>
+                <li><i class="fas fa-id-card"></i> Always bring your student ID when claiming items</li>
+                <li><i class="fas fa-file-signature"></i> Submit proof of ownership for faster claim processing</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Check login status
+        const userRole = localStorage.getItem('userRole');
+        const loggedInUser = localStorage.getItem('loggedInUser');
+        
+        if (!userRole || userRole !== 'client') {
+            alert('Please login as Client/Student first');
+            window.location.href = 'login.html';
+        }
+        
+        if (loggedInUser) {
+            document.getElementById('userName').innerText = loggedInUser.split('@')[0];
+        }
+        
+        // Logout with confirm
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('loggedInUser');
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>

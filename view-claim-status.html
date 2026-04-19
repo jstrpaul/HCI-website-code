@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Claim Status · Lost & Found</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="view-claim-status.css">
+</head>
+<body>
+    <div class="container">
+        <div class="status-card">
+            <div class="header">
+                <a href="client-dashboard.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                <h1><i class="fas fa-clipboard-list"></i> View Claim Status</h1>
+                <p>Check the status of your claim requests</p>
+            </div>
+
+            <div class="status-tabs">
+                <button class="tab-btn active" onclick="showStatus('all')">All Claims</button>
+                <button class="tab-btn" onclick="showStatus('Pending')">Pending</button>
+                <button class="tab-btn" onclick="showStatus('Approved')">Approved</button>
+                <button class="tab-btn" onclick="showStatus('Denied')">Denied</button>
+            </div>
+
+            <div id="claimsList" class="claims-container">
+                <!-- Claims will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check login status
+        const userRole = localStorage.getItem('userRole');
+        if (!userRole || userRole !== 'client') {
+            alert('Please login as Client/Student first');
+            window.location.href = 'login.html';
+        }
+
+        // Sample claim data - in real system this would come from server
+        let claims = [
+            { id: 'C001', ticketId: 'T001', itemName: 'Student ID (02-2526-020832)', status: 'Pending', submittedDate: '2026-04-01', message: 'Waiting for admin verification' },
+            { id: 'C002', ticketId: 'T002', itemName: 'iPhone 17 Pro Max', status: 'Approved', submittedDate: '2026-03-28', message: 'Your claim has been approved! Please visit Security Office to pick up your item.' },
+            { id: 'C003', ticketId: 'T003', itemName: 'Black Wallet', status: 'Denied', submittedDate: '2026-03-25', message: 'Insufficient proof of ownership. Please submit more evidence.' },
+            { id: 'C004', ticketId: 'T005', itemName: 'Scientific Calculator', status: 'Pending', submittedDate: '2026-04-02', message: 'Waiting for admin verification' }
+        ];
+
+        function showStatus(status) {
+            // Update active tab
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filter claims
+            let filteredClaims = claims;
+            if (status !== 'all') {
+                filteredClaims = claims.filter(claim => claim.status === status);
+            }
+            
+            displayClaims(filteredClaims);
+        }
+
+        function displayClaims(claimsToShow) {
+            const container = document.getElementById('claimsList');
+            
+            if (claimsToShow.length === 0) {
+                container.innerHTML = '<div class="no-claims"><i class="fas fa-inbox"></i><p>No claims found</p></div>';
+                return;
+            }
+            
+            container.innerHTML = claimsToShow.map(claim => `
+                <div class="claim-card status-${claim.status.toLowerCase()}">
+                    <div class="claim-header">
+                        <div>
+                            <h3><i class="fas fa-ticket-alt"></i> Claim ID: ${claim.id}</h3>
+                            <p class="ticket-ref">Ticket: ${claim.ticketId} - ${claim.itemName}</p>
+                        </div>
+                        <div class="status-indicator">
+                            <span class="claim-status ${claim.status.toLowerCase()}">${claim.status}</span>
+                        </div>
+                    </div>
+                    <div class="claim-body">
+                        <p><i class="fas fa-calendar-alt"></i> Submitted: ${claim.submittedDate}</p>
+                        <p><i class="fas fa-envelope"></i> Message: ${claim.message}</p>
+                        ${claim.status === 'Approved' ? '<p class="instruction"><i class="fas fa-check-circle"></i> Please visit the Security Office with your student ID to claim your item.</p>' : ''}
+                        ${claim.status === 'Denied' ? '<p class="instruction warning"><i class="fas fa-exclamation-triangle"></i> Please resubmit with proper proof of ownership.</p>' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load all claims on page load
+        displayClaims(claims);
+    </script>
+</body>
+</html>

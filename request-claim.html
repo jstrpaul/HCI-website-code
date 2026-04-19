@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request to Claim Item · Lost & Found</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="request-claim.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <div class="header">
+                <a href="client-dashboard.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                <h1><i class="fas fa-hand-holding-heart"></i> Request to Claim Item</h1>
+                <p>Enter Ticket ID and provide proof of ownership</p>
+            </div>
+
+            <form id="claimForm" onsubmit="submitClaim(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-qrcode"></i> Enter Ticket ID *</label>
+                    <input type="text" id="ticketId" required placeholder="e.g., T001, T002, T123456">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-file-alt"></i> Proof of Ownership *</label>
+                    <textarea id="proofOfOwnership" rows="5" required placeholder="Provide detailed proof of ownership:&#10;- Receipt or purchase proof&#10;- Photo of the item&#10;- Serial number&#10;- Unique markings or identifiers&#10;- Any other evidence"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Your Full Name *</label>
+                    <input type="text" id="claimantName" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-id-card"></i> Student ID Number</label>
+                    <input type="text" id="studentId" placeholder="e.g., 2024-12345">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Contact Email *</label>
+                    <input type="email" id="contactEmail" required placeholder="student@phinma.edu.ph">
+                </div>
+
+                <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Submit Claim Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Check login status
+        const userRole = localStorage.getItem('userRole');
+        if (!userRole || userRole !== 'client') {
+            alert('Please login as Client/Student first');
+            window.location.href = 'login.html';
+        }
+
+        function submitClaim(event) {
+            event.preventDefault();
+            
+            const ticketId = document.getElementById('ticketId').value;
+            const proof = document.getElementById('proofOfOwnership').value;
+            const claimantName = document.getElementById('claimantName').value;
+            
+            // Generate claim request ID
+            const claimId = 'C' + Date.now().toString().slice(-6);
+            
+            // Save claim request to localStorage
+            let claims = JSON.parse(localStorage.getItem('claimRequests')) || [];
+            const newClaim = {
+                claimId: claimId,
+                ticketId: ticketId,
+                proofOfOwnership: proof,
+                claimantName: claimantName,
+                studentId: document.getElementById('studentId').value,
+                contactEmail: document.getElementById('contactEmail').value,
+                status: 'Pending',
+                submittedAt: new Date().toISOString()
+            };
+            claims.push(newClaim);
+            localStorage.setItem('claimRequests', JSON.stringify(claims));
+            
+            // Show success message
+            alert(`✅ Claim Request Submitted Successfully!\n\nClaim ID: ${claimId}\nTicket ID: ${ticketId}\nStatus: Pending Review\n\nYou will receive an email notification once verified.\n\nYou will be redirected to the dashboard.`);
+            
+            // Redirect back to client dashboard
+            window.location.href = 'client-dashboard.html';
+        }
+    </script>
+</body>
+</html>

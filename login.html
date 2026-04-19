@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHINMA COC · Lost & Found Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="brand-side">
+            <div class="logo">
+                <img src="logo_college (1).png" alt="Logo" class="logo-image">
+                <h1>Cagayan De Oro College</h1>
+            </div>
+            <h2>Lost & Found<br>Tracking System</h2>
+        </div>
+        <div class="form-side">
+            <div class="form-wrapper">
+                <h3>Welcome Back</h3>
+                <p class="subtitle">Sign in to continue</p>
+                
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label><i class="fas fa-envelope"></i> Email / Username</label>
+                        <input type="text" id="username" placeholder="admin@phinma.edu.ph or student@phinma.edu.ph" required>
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                    <div class="role-selector">
+                        <label><i class="fas fa-user-tag"></i> Login as:</label>
+                        <select id="role">
+                            <option value="admin">Administrator</option>
+                            <option value="client">Client / Student</option>
+                        </select>
+                    </div>
+                    <button type="submit"><i class="fas fa-arrow-right-to-bracket"></i> Sign In</button>
+                </form>
+                <div class="info-note">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ONLY login form submission and localStorage
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const role = document.getElementById('role').value;
+            const username = document.getElementById('username').value;
+            
+            if (!username.trim()) {
+                alert('Please enter your username/email');
+                return;
+            }
+            
+            localStorage.setItem('loggedInUser', username);
+            localStorage.setItem('userRole', role);
+            
+            if(role === 'admin') {
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                window.location.href = 'client-dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>

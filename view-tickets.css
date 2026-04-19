@@ -1,0 +1,137 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #e8f0fe 0%, #f0f5fb 100%);
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #ffffff 0%, #f0f6fd 100%);
+    position: fixed;
+    height: 100vh;
+    border-right: 1px solid #d4e0ec;
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid #d4e0ec;
+}
+
+.sidebar-header i {
+    font-size: 2rem;
+    color: #1e4d7c;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    color: #4a627a;
+    text-decoration: none;
+}
+
+.sidebar-nav a:hover, .sidebar-nav a.active {
+    background: #e3f0fc;
+    color: #1e4d7c;
+    border-left: 3px solid #1e4d7c;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 1.5rem;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #d4e0ec;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 8px 20px;
+    border-radius: 40px;
+    text-decoration: none;
+    color: #1e4d7c;
+    border: 1px solid #dce5f0;
+}
+
+.tickets-table {
+    background: white;
+    border-radius: 20px;
+    overflow: auto;
+    border: 1px solid #dce5f0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eef2f8;
+}
+
+th {
+    background: #f8fbfe;
+    color: #1e4d7c;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+}
+
+.status-pending {
+    background: #fff3e0;
+    color: #c2410c;
+}
+
+.status-verified {
+    background: #e0f2e9;
+    color: #0b5e42;
+}
+
+.status-resolved {
+    background: #e3f0fc;
+    color: #1e4d7c;
+}
+
+.type-badge {
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+}
+
+.type-badge.lost {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.type-badge.found {
+    background: #e0f2e9;
+    color: #0b5e42;
+}

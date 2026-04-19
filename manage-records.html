@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Records · Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="manage-records.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-magnifying-glass-location"></i>
+                <h3>PHINMA COC<br><span>Lost & Found</span></h3>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="view-tickets.html"><i class="fas fa-ticket-alt"></i> View Submitted Tickets</a>
+                <a href="verify-claims.html"><i class="fas fa-clipboard-check"></i> Verify Claim Request</a>
+                <a href="manage-records.html" class="active"><i class="fas fa-database"></i> Manage Records</a>
+                <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Log Out</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="top-bar">
+                <a href="admin-dashboard.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                <h1><i class="fas fa-database"></i> Manage Records</h1>
+            </div>
+
+            <div class="action-buttons">
+                <a href="add-item.html" class="action-card">
+                    <i class="fas fa-plus-circle"></i>
+                    <h3>Add Item</h3>
+                    <p>Enter new item details → System saves</p>
+                </a>
+                <a href="edit-item.html" class="action-card">
+                    <i class="fas fa-edit"></i>
+                    <h3>Edit Item</h3>
+                    <p>Enter ticket ID → Edit item details</p>
+                </a>
+                <a href="archive-delete.html" class="action-card">
+                    <i class="fas fa-trash-alt"></i>
+                    <h3>Archive / Delete Item</h3>
+                    <p>Enter ticket ID → Archive or Delete</p>
+                </a>
+                <a href="view-categories.html" class="action-card">
+                    <i class="fas fa-folder-open"></i>
+                    <h3>View Item</h3>
+                    <p>Available categories → System shows items</p>
+                </a>
+            </div>
+
+            <div class="recent-items">
+                <h3><i class="fas fa-clock"></i> Recently Added Items</h3>
+                <ul class="item-list">
+                    <li><span><strong>I001</strong> - Student ID (020-2526-020832) (ID/Documents)</span><span>Unclaimed</span></li>
+                    <li><span><strong>I002</strong> - iPhone 17 Pro Max (Electronics)</span><span>Claimed</span></li>
+                    <li><span><strong>I003</strong> - Black Wallet (Personal Items)</span><span>Unclaimed</span></li>
+                    <li><span><strong>I004</strong> - Scientific Calculator (School Supplies)</span><span>Unclaimed</span></li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ONLY check login status and logout with confirm
+        const userRole = localStorage.getItem('userRole');
+        if (!userRole || userRole !== 'admin') {
+            alert('Please login as Admin first');
+            window.location.href = 'login.html';
+        }
+        
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('loggedInUser');
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>

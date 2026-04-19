@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a Ticket · Lost & Found</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="create-ticket.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <div class="header">
+                <a href="client-dashboard.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                <h1><i class="fas fa-plus-circle"></i> Create a Ticket</h1>
+                <p>Fill out the Lost and Found form below</p>
+            </div>
+
+            <form id="ticketForm" onsubmit="submitTicket(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Item Name *</label>
+                    <input type="text" id="itemName" required placeholder="e.g., Laptop, Wallet, ID Card">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-info-circle"></i> Item Type *</label>
+                    <select id="itemType" required>
+                        <option value="">Select Type</option>
+                        <option value="Lost">Lost Item</option>
+                        <option value="Found">Found Item</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> Description *</label>
+                    <textarea id="description" rows="4" required placeholder="Color, brand, distinctive marks, serial number..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Location *</label>
+                    <input type="text" id="location" required placeholder="e.g., Library, Room 201, Gymnasium">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-alt"></i> Date *</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Your Contact (Email/Phone)</label>
+                    <input type="text" id="contact" placeholder="student@phinma.edu.ph or 09XX XXX XXXX">
+                </div>
+
+                <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Submit Ticket</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Check login status
+        const userRole = localStorage.getItem('userRole');
+        if (!userRole || userRole !== 'client') {
+            alert('Please login as Client/Student first');
+            window.location.href = 'login.html';
+        }
+
+        function submitTicket(event) {
+            event.preventDefault();
+            
+            // Get form values
+            const itemName = document.getElementById('itemName').value;
+            const itemType = document.getElementById('itemType').value;
+            
+            // Generate ticket ID
+            const ticketId = 'T' + Date.now().toString().slice(-6);
+            
+            // Save to localStorage
+            let tickets = JSON.parse(localStorage.getItem('clientTickets')) || [];
+            const newTicket = {
+                id: ticketId,
+                itemName: itemName,
+                itemType: itemType,
+                description: document.getElementById('description').value,
+                location: document.getElementById('location').value,
+                date: document.getElementById('date').value,
+                contact: document.getElementById('contact').value,
+                status: 'Pending',
+                createdAt: new Date().toISOString()
+            };
+            tickets.push(newTicket);
+            localStorage.setItem('clientTickets', JSON.stringify(tickets));
+            
+            // Show success message
+            alert(`✅ Ticket Created Successfully!\n\nTicket ID: ${ticketId}\nItem: ${itemName}\nType: ${itemType}\n\nYou will be redirected to the dashboard.`);
+            
+            // Redirect back to client dashboard
+            window.location.href = 'client-dashboard.html';
+        }
+    </script>
+</body>
+</html>
